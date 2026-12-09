@@ -1,0 +1,108 @@
+.contactCard {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: 1.35fr 0.75fr;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.contactContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.heading {
+  font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+  color: var(--text-heading);
+}
+
+.supportingText {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+  max-width: 58ch;
+}
+
+.infoList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.25rem 0;
+}
+
+.infoItem {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.infoIcon {
+  color: var(--accent-secondary);
+  flex-shrink: 0;
+}
+
+.infoLink {
+  color: var(--text-heading);
+  word-break: break-word;
+}
+
+.infoLink:hover {
+  color: var(--accent-secondary);
+  text-decoration: underline;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.photoColumn {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.photoFrame {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
+  background: var(--bg-main);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+@media (max-width: 880px) {
+  .contactCard {
+    grid-template-columns: 1fr;
+  }
+
+  .photoColumn {
+    justify-content: flex-start;
+  }
+
+  .photoFrame {
+    max-width: 210px;
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .actionRow a {
+    flex: 1 1 100%;
+  }
+}

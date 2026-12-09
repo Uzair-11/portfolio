@@ -1,30 +1,32 @@
 import Navbar from '../components/Navbar/Navbar';
 import Hero from '../components/Hero/Hero';
-import Bento from '../components/Bento/Bento';
+import About from '../components/About/About';
 import Projects from '../components/Projects/Projects';
+import Skills from '../components/Skills/Skills';
+import Education from '../components/Education/Education';
 import Certificates from '../components/Certificates/Certificates';
+import Contact from '../components/Contact/Contact';
 import Footer from '../components/Footer/Footer';
-import SketchDivider from '../components/SketchDivider/SketchDivider';
 
 const Home = () => {
   return (
     <>
+      <a href="#main-content" className="skipLink">
+        Skip to main content
+      </a>
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero />
-        <SketchDivider />
-        <Bento />
-        <SketchDivider />
+        <About />
         <Projects />
-        <SketchDivider />
+        <Skills />
+        <Education />
         <Certificates />
+        <Contact />
       </main>
-      <SketchDivider />
       <Footer />
     </>
   );
 };
 
 export default Home;
-
-

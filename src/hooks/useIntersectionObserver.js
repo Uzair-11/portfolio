@@ -1,12 +1,14 @@
 import { useState, useEffect, useRef } from 'react';
 
 const useIntersectionObserver = (options = {}) => {
-  const [isIntersecting, setIsIntersecting] = useState(false);
+  const [isIntersecting, setIsIntersecting] = useState(
+    () => typeof window !== 'undefined' && !('IntersectionObserver' in window)
+  );
   const elementRef = useRef(null);
 
   useEffect(() => {
     const element = elementRef.current;
-    if (!element) return;
+    if (!element || !('IntersectionObserver' in window)) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -15,10 +17,8 @@ const useIntersectionObserver = (options = {}) => {
           if (options.triggerOnce !== false) {
             observer.unobserve(element);
           }
-        } else {
-          if (options.triggerOnce === false) {
-            setIsIntersecting(false);
-          }
+        } else if (options.triggerOnce === false) {
+          setIsIntersecting(false);
         }
       },
       { threshold: options.threshold || 0.1, rootMargin: options.rootMargin || '0px' }
@@ -27,9 +27,7 @@ const useIntersectionObserver = (options = {}) => {
     observer.observe(element);
 
     return () => {
-      if (element) {
-        observer.unobserve(element);
-      }
+      observer.disconnect();
     };
   }, [options.threshold, options.rootMargin, options.triggerOnce]);
 
