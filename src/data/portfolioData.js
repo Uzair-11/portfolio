@@ -3,7 +3,7 @@ import vitalensDashboard from '../assets/vitalens-dashboard.png';
 import vitalensArchitecture from '../assets/vitalens-architecture.jpg';
 import vitalensMobileAnalysis from '../assets/vitalens-mobile-analysis.jpg';
 import vitalensMobileSpecialist from '../assets/vitalens-mobile-specialist.jpg';
-import axiomerpPreview from '../assets/axiomerp-preview.jpg';
+import axiomerpLogo from '../assets/axiomerp-logo.png';
 import drivemateFleet from '../assets/drivemate-fleet.png';
 import drivemateExpeditions from '../assets/drivemate-expeditions.png';
 import drivemateOwner from '../assets/drivemate-owner.png';
@@ -12,10 +12,10 @@ import drivemateStaffSos from '../assets/drivemate-staff-sos.png';
 export const PROFILE = {
   name: 'Shaikh Mohammed Uzer',
   shortName: 'Uzer',
-  role: 'Aspiring Software & AI Engineer',
+  role: 'Final-Year IT Student · Software & AI Development',
   heroIntro:
-    'I build practical software solutions, exploring full-stack development, artificial intelligence and enterprise systems.',
-  academicLine: 'Final-year Integrated MSc IT student',
+    'I independently design and build full-stack web and mobile applications, combining backend systems, enterprise business workflows, and practical AI integration.',
+  academicLine: 'Final-year Integrated M.Sc. IT student',
   institution: 'LJ University, Ahmedabad',
   availability: 'Open to internships and entry-level opportunities',
   location: 'Ahmedabad, Gujarat, India',
@@ -39,13 +39,13 @@ export const NAV_LINKS = [
 
 export const ABOUT_CONTENT = {
   paragraphs: [
-    "I'm a final-year Integrated MSc IT student at LJ University, Ahmedabad, with an interest in software engineering, artificial intelligence and enterprise applications.",
-    "Through academic and personal projects, I've gained exposure to full-stack development, backend systems, databases and AI integration. I'm currently seeking an opportunity to strengthen my technical skills and gain professional industry experience.",
+    "I'm a final-year Integrated M.Sc. IT student at LJ University, Ahmedabad, with hands-on experience independently developing software projects across backend systems, databases, frontend applications, and AI integration.",
+    "My focus spans software development, enterprise applications, and applied artificial intelligence. I'm seeking an internship or entry-level software engineering role where I can contribute to real systems and continue strengthening my engineering foundation.",
   ],
   highlights: [
-    { label: 'Education', value: 'Integrated MSc IT (Final Year)' },
+    { label: 'Program', value: 'Integrated M.Sc. IT (B.Sc. IT Completed · Final Year)' },
     { label: 'Institution', value: 'LJ University, Ahmedabad' },
-    { label: 'Focus Areas', value: 'Software Engineering, AI Integration, Enterprise Systems' },
+    { label: 'Focus Areas', value: 'Software Development, Enterprise Applications, Artificial Intelligence' },
     { label: 'Languages', value: 'English, Hindi, Gujarati' },
   ],
 };
@@ -56,28 +56,20 @@ export const PROJECTS = [
     featured: true,
     title: 'VitaLens',
     category: 'Healthcare AI / Full-Stack Application',
-    status: 'Healthcare AI Prototype — V1 Complete',
-    problem:
-      'Medical lab reports often present dense clinical biomarker values that are hard for patients to interpret and map to the right medical specialty.',
-    description:
-      'An AI-powered healthcare platform prototype designed to analyze medical reports, identify abnormal biomarkers, provide understandable report insights and recommend appropriate medical specialties.',
+    status: 'Independent Project · Healthcare AI Prototype (V1 Complete)',
+    summary:
+      'AI-powered healthcare platform prototype that extracts biomarkers from PDF and photo lab reports, flags abnormal values in plain language, and recommends appropriate medical specialties.',
     disclaimer:
-      'Prototype notice: VitaLens is a technical prototype built for informational report understanding and specialty guidance. It is not a clinically validated diagnostic tool and does not replace qualified medical professionals.',
-    capabilities: [
-      'Medical report upload and analysis',
-      'Medical data extraction',
-      'Biomarker identification and abnormality flagging',
-      'AI-based medical specialty recommendations',
-      'Rule-based safety and emergency interception',
-      'Patient dashboard and report history',
-      'Doctor discovery and appointment booking',
-      'Medical report comparison and biomarker trends',
-      'File integrity verification',
-      'Administrative management',
+      'Prototype notice: Built for informational report understanding and specialty guidance — not a clinically validated diagnostic tool or substitute for a qualified physician.',
+    highlights: [
+      '4-tier OCR & biomarker extraction (pdfplumber, pypdf, EasyOCR) with abnormality flags and longitudinal trend comparison.',
+      'PyTorch specialty recommendation paired with rule-based safety and emergency interception.',
+      'Patient report dashboard, doctor discovery, and appointment scheduling via React Native/Expo mobile client.',
+      'Admin & doctor web workspace backed by async FastAPI microservices, PostgreSQL, and SHA-256 file integrity checks.',
     ],
     tech: ['Python', 'FastAPI', 'PyTorch', 'PostgreSQL', 'React Native', 'Expo', 'Docker'],
-    contributions:
-      'Built as part of Group 16 (LJ University) across the React Native/Expo mobile workflows, React admin portal, FastAPI backend services, and PyTorch specialty triage pipeline.',
+    implementation:
+      'Independently architected and implemented the FastAPI backend, SQLAlchemy/PostgreSQL schema, OCR biomarker parsing pipeline, PyTorch triage integration, React Native/Expo mobile application, and React admin portal.',
     logo: vitalensLogo,
     mediaGallery: [
       {
@@ -121,26 +113,23 @@ export const PROJECTS = [
     featured: false,
     title: 'AxiomERP',
     category: 'Enterprise Resource Planning (ERP)',
-    status: 'In Active Development',
-    problem:
-      'Growing businesses managing purchasing, warehouse receiving, inventory, and vendor billing across separate tools face ledger discrepancies and limited access governance.',
-    description:
-      'An enterprise resource planning platform engineered for multi-tenant business workflows, procurement lifecycles, double-entry ledger accounting, inventory tracking, and accounts payable validation.',
-    capabilities: [
-      'Multi-tenant data isolation and role-based access control (RBAC)',
-      'Double-entry financial ledger accounting with immutable transaction logs',
-      'Real-time inventory tracking separating usable and defective stock',
-      'Purchase order lifecycle state machine and 3-way invoice matching (PO, GRN, invoice)',
-      'Accounts payable payment vouchers and supplier debit note workflows',
+    status: 'Independent Project · In Active Development',
+    summary:
+      'Multi-tenant enterprise resource planning application designed around SME business onboarding, inventory tracking, supplier coordination, and procurement workflows.',
+    highlights: [
+      'Multi-tenant business onboarding, workspace switching, and JWT/OTP authentication flows.',
+      'Product catalog, categories and units, supplier records, and inventory transaction APIs.',
+      'Procurement purchase-order lifecycle management and goods receipt tracking built on Express and Mongoose.',
     ],
-    tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'PostgreSQL'],
-    contributions:
-      'Designed ERP workflows, RBAC boundaries, and database architecture for multi-tenant ledger and procurement modules.',
-    media: {
-      src: axiomerpPreview,
-      alt: 'AxiomERP representative dashboard UI styled from its design system showing pending tasks, business overview KPIs, and 3-way matching table',
-      caption: 'Representative UI visualization styled from AxiomERP Design System & README',
+    tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose'],
+    implementation:
+      'Independently designed and built the Express REST APIs, Mongoose multi-tenant data models, authentication/business-onboarding backend, and React workspace views.',
+    brandAsset: {
+      src: axiomerpLogo,
+      alt: 'AxiomERP project logo',
+      note: 'Actual UI screenshots pending — project is in active development.',
     },
+    mediaGallery: [],
     githubUrl: 'https://github.com/Uzair-11/AxiomERP',
     demoUrl: null,
   },
@@ -149,23 +138,17 @@ export const PROJECTS = [
     featured: false,
     title: 'DriveMate',
     category: 'Vehicle Rental & Fleet Management',
-    status: 'Full-Stack Project',
-    problem:
-      'Vehicle rental operators need a unified system to coordinate daily bookings, longer expedition trips, multi-role staff operations, and conflict-free fleet availability.',
-    description:
-      'A full-stack vehicle rental management platform designed to manage daily rentals, expedition bookings, fleet operations and customer services through a centralized system.',
-    capabilities: [
-      'Daily vehicle rentals',
-      'Expedition and trip bookings',
-      'Fleet management',
-      'Customer, staff, admin and owner roles',
-      'Booking availability and overlap prevention',
-      'Booking cancellation and refund workflows',
-      'Roadside assistance and vehicle replacement workflows',
+    status: 'Independent Project · Full-Stack System',
+    summary:
+      'Centralized self-drive vehicle rental and expedition booking platform managing fleet availability, multi-role operations, payments, and roadside assistance.',
+    highlights: [
+      'Daily vehicle rentals and curated multi-day expeditions with booking overlap prevention and 10-minute checkout holds.',
+      'Role-based workflows across customer, field staff, admin, and executive owner portals.',
+      'Booking cancellation/refund workflows, simulated DigiLocker KYC verification, and roadside assistance dispatches.',
     ],
     tech: ['Angular', 'Node.js', 'Express.js', 'MongoDB'],
-    contributions:
-      'Team Lead (3-member team) — developed Angular customer, staff, and owner portal views, fleet and hub logistics, expedition booking hold-state flows, Razorpay payment verification, and owner analytics.',
+    implementation:
+      'Independently developed the Angular standalone frontend portals, Express/MongoDB backend APIs, fleet and hub logistics, booking hold-state transitions, and Razorpay payment verification.',
     mediaGallery: [
       {
         id: 'fleet',
@@ -253,14 +236,16 @@ export const SKILL_CATEGORIES = [
     title: 'Currently Learning',
     iconName: 'BookOpen',
     isLearning: true,
-    items: ['Odoo development', 'Python development'],
+    items: ['Odoo Development', 'Python Development'],
   },
 ];
 
 export const EDUCATION = {
   institution: 'LJ University, Ahmedabad',
-  program: 'Integrated Master of Science in Information Technology (Integrated MSc IT)',
-  status: 'Final Year',
+  program: 'Integrated Master of Science in Information Technology (Integrated M.Sc. IT)',
+  status: 'Final Year · Integrated M.Sc. IT',
+  stageNote:
+    "B.Sc. IT completed as part of the integrated track; currently pursuing the final year of the master's program.",
   expectedCompletion: 'March/April 2027',
 };
 

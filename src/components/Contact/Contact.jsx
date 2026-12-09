@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { ArrowUpRight, Download, Mail, MapPin } from 'lucide-react';
 import { PROFILE } from '../../data/portfolioData';
 import useIntersectionObserver from '../../hooks/useIntersectionObserver';
@@ -6,14 +5,7 @@ import { GitHubIcon, LinkedInIcon } from '../Icons/SocialIcons';
 import styles from './Contact.module.css';
 
 const Contact = () => {
-  const [imgSrc, setImgSrc] = useState('uzer-cutout-bw.png');
   const [ref, isIntersecting] = useIntersectionObserver();
-
-  const handleImageError = () => {
-    if (imgSrc !== 'uzer-cutout.png') {
-      setImgSrc('uzer-cutout.png');
-    }
-  };
 
   return (
     <section id="contact" className="sectionWrap sectionDivider">
@@ -22,35 +14,12 @@ const Contact = () => {
           ref={ref}
           className={`${styles.contactGrid} reveal ${isIntersecting ? 'revealVisible' : ''}`}
         >
-          <div className={styles.typographyCol}>
+          <div className={styles.leadCol}>
             <span className="sectionEyebrow">06 / Contact</span>
-            <h2 className={styles.heading}>Let&apos;s Build Something Meaningful</h2>
-
+            <h2 className={styles.heading}>Let&apos;s Connect</h2>
             <p className={styles.supportingText}>
-              I&apos;m currently open to internships, trainee positions and entry-level opportunities in software development, artificial intelligence and enterprise applications.
+              Available for internships, trainee positions, and entry-level software development roles across full-stack, enterprise systems, and AI integration.
             </p>
-
-            <dl className={styles.detailsList}>
-              <div className={styles.detailRow}>
-                <dt className={styles.detailLabel}>
-                  <Mail size={15} className={styles.detailIcon} aria-hidden="true" />
-                  <span>Email</span>
-                </dt>
-                <dd>
-                  <a href={`mailto:${PROFILE.email}`} className={styles.detailLink}>
-                    {PROFILE.email}
-                  </a>
-                </dd>
-              </div>
-
-              <div className={styles.detailRow}>
-                <dt className={styles.detailLabel}>
-                  <MapPin size={15} className={styles.detailIcon} aria-hidden="true" />
-                  <span>Location</span>
-                </dt>
-                <dd className={styles.detailValue}>{PROFILE.location}</dd>
-              </div>
-            </dl>
 
             <div className={styles.actionsWrap}>
               <a href={`mailto:${PROFILE.email}`} className="btnPrimary">
@@ -68,8 +37,35 @@ const Contact = () => {
                 <Download size={16} aria-hidden="true" />
                 <span>Download Resume</span>
               </a>
+            </div>
+          </div>
 
-              <div className={styles.profileLinks}>
+          <dl className={styles.detailsCol} aria-label="Contact information and profiles">
+            <div className={styles.detailRow}>
+              <dt className={styles.detailLabel}>
+                <Mail size={15} className={styles.detailIcon} aria-hidden="true" />
+                <span>Email</span>
+              </dt>
+              <dd>
+                <a href={`mailto:${PROFILE.email}`} className={styles.detailLink}>
+                  {PROFILE.email}
+                </a>
+              </dd>
+            </div>
+
+            <div className={styles.detailRow}>
+              <dt className={styles.detailLabel}>
+                <MapPin size={15} className={styles.detailIcon} aria-hidden="true" />
+                <span>Location</span>
+              </dt>
+              <dd className={styles.detailValue}>{PROFILE.location}</dd>
+            </div>
+
+            <div className={styles.detailRow}>
+              <dt className={styles.detailLabel}>
+                <span>Profiles</span>
+              </dt>
+              <dd className={styles.profileLinks}>
                 <a
                   href={PROFILE.linkedinUrl}
                   target="_blank"
@@ -93,27 +89,9 @@ const Contact = () => {
                   <span>GitHub</span>
                   <ArrowUpRight size={14} className={styles.linkArrow} aria-hidden="true" />
                 </a>
-              </div>
+              </dd>
             </div>
-          </div>
-
-          <div className={styles.portraitCol}>
-            <figure className={styles.portraitFigure}>
-              <div className={styles.portraitFrame}>
-                <img
-                  src={imgSrc}
-                  alt="Monochrome portrait of Shaikh Mohammed Uzer"
-                  className={styles.portraitImg}
-                  onError={handleImageError}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <figcaption className={styles.portraitCaption}>
-                {PROFILE.name} · {PROFILE.location}
-              </figcaption>
-            </figure>
-          </div>
+          </dl>
         </div>
       </div>
     </section>

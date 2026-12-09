@@ -115,7 +115,7 @@ const Hero = () => {
             </div>
             <figcaption className={styles.portraitCaption}>
               <span>{PROFILE.location}</span>
-              <span>MSc IT · 2027</span>
+              <span>M.Sc. IT · 2027</span>
             </figcaption>
           </figure>
         </div>

@@ -15,7 +15,7 @@ const Education = () => {
             <h2 className="sectionTitle">Education</h2>
           </div>
           <p className="sectionLead">
-            Current university degree program and graduation timeline.
+            One continuous integrated IT degree track from foundational undergraduate study through master&apos;s specialization.
           </p>
         </div>
 
@@ -42,6 +42,7 @@ const Education = () => {
                 <GraduationCap size={19} className={styles.programIcon} aria-hidden="true" />
                 <h3 className={styles.programTitle}>{EDUCATION.program}</h3>
               </div>
+              <p className={styles.stageNote}>{EDUCATION.stageNote}</p>
               <p className={styles.institution}>
                 <MapPin size={15} className={styles.institutionIcon} aria-hidden="true" />
                 <span>{EDUCATION.institution}</span>

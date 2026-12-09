@@ -2,95 +2,119 @@ import { useState } from 'react';
 import {
   ArrowUpRight,
   Check,
-  Image as ImageIcon,
+  Clock,
+  Maximize2,
   ShieldAlert,
 } from 'lucide-react';
 import { PROJECTS } from '../../data/portfolioData';
 import useIntersectionObserver from '../../hooks/useIntersectionObserver';
 import { GitHubIcon } from '../Icons/SocialIcons';
+import LightboxModal from './LightboxModal';
 import styles from './Projects.module.css';
 
-const MediaPlaceholderFrame = ({ title, detail }) => (
-  <div className={styles.mediaFrame}>
-    <div className={styles.mediaZoomInner}>
-      <div className={styles.placeholderBox}>
-        <span className={styles.placeholderIcon} aria-hidden="true">
-          <ImageIcon size={20} />
-        </span>
-        <p className={styles.placeholderTitle}>{title}</p>
-        <p className={styles.placeholderDetail}>{detail}</p>
-        <span className={styles.placeholderTag}>Placeholder — Ready for actual capture</span>
-      </div>
-    </div>
-  </div>
-);
-
-const MediaImageFrame = ({ src, alt, caption, fit = 'cover' }) => (
-  <figure className={styles.mediaFigure}>
-    <div className={styles.mediaFrame}>
-      <div className={styles.mediaZoomInner}>
-        <img
-          src={src}
-          alt={alt}
-          className={`${styles.mediaImage} ${fit === 'contain' ? styles.mediaImageContain : ''}`}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-    </div>
-    {caption && <figcaption className={styles.mediaCaption}>{caption}</figcaption>}
-  </figure>
-);
-
-const ProjectMediaGallery = ({ gallery, projectTitle }) => {
+const ProjectMediaGallery = ({ gallery = [], brandAsset, projectTitle, onOpenLightbox }) => {
   const [activeIdx, setActiveIdx] = useState(0);
-  const activeMedia = gallery[activeIdx] || gallery[0];
 
+  if (!gallery.length && brandAsset) {
+    return (
+      <figure className={styles.mediaFigure}>
+        <div className={styles.mediaFrame}>
+          <div className={styles.brandShowcaseBox}>
+            <img
+              src={brandAsset.src}
+              alt={brandAsset.alt}
+              className={styles.brandShowcaseImg}
+              loading="lazy"
+              decoding="async"
+            />
+            <span className={styles.pendingCaptureTag}>
+              <Clock size={13} aria-hidden="true" />
+              <span>Screenshots Pending</span>
+            </span>
+          </div>
+        </div>
+        {brandAsset.note && (
+          <figcaption className={styles.mediaCaption}>{brandAsset.note}</figcaption>
+        )}
+      </figure>
+    );
+  }
+
+  const activeMedia = gallery[activeIdx] || gallery[0];
   if (!activeMedia) return null;
+
+  const hasMultiple = gallery.length > 1;
 
   return (
     <div className={styles.galleryContainer}>
-      <div
-        className={styles.galleryTabs}
-        role="tablist"
-        aria-label={`${projectTitle} views`}
+      {hasMultiple && (
+        <div
+          className={styles.galleryTabs}
+          role="tablist"
+          aria-label={`${projectTitle} views`}
+        >
+          {gallery.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={idx === activeIdx}
+              className={`${styles.galleryTab} ${idx === activeIdx ? styles.galleryTabActive : ''}`}
+              onClick={() => setActiveIdx(idx)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <figure
+        className={styles.mediaFigure}
+        role={hasMultiple ? 'tabpanel' : undefined}
+        aria-label={hasMultiple ? activeMedia.label : undefined}
       >
-        {gallery.map((item, idx) => (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            aria-selected={idx === activeIdx}
-            className={`${styles.galleryTab} ${idx === activeIdx ? styles.galleryTabActive : ''}`}
-            onClick={() => setActiveIdx(idx)}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
+        <button
+          type="button"
+          className={styles.mediaTrigger}
+          onClick={() => onOpenLightbox(gallery, projectTitle, activeIdx)}
+          aria-label={`Open full-screen view of ${projectTitle} — ${activeMedia.label}`}
+        >
+          <div className={styles.mediaFrame}>
+            <div key={activeMedia.id} className={`${styles.mediaZoomInner} ${styles.imageFadeSwap}`}>
+              <img
+                src={activeMedia.src}
+                alt={activeMedia.alt}
+                className={`${styles.mediaImage} ${activeMedia.fit === 'contain' ? styles.mediaImageContain : ''}`}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <span className={styles.expandHint} aria-hidden="true">
+              <Maximize2 size={14} />
+              <span>View full screen</span>
+            </span>
+          </div>
+        </button>
+        {activeMedia.caption && (
+          <figcaption className={styles.mediaCaption}>{activeMedia.caption}</figcaption>
+        )}
+      </figure>
 
-      <div role="tabpanel" aria-label={activeMedia.label}>
-        <MediaImageFrame
-          src={activeMedia.src}
-          alt={activeMedia.alt}
-          caption={activeMedia.caption}
-          fit={activeMedia.fit}
-        />
-      </div>
-
-      <div className={styles.thumbnailStrip}>
-        {gallery.map((item, idx) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setActiveIdx(idx)}
-            className={`${styles.thumbBtn} ${idx === activeIdx ? styles.thumbBtnActive : ''}`}
-            aria-label={`View ${projectTitle} ${item.label}`}
-          >
-            <img src={item.src} alt="" className={styles.thumbImg} loading="lazy" />
-          </button>
-        ))}
-      </div>
+      {hasMultiple && (
+        <div className={styles.thumbnailStrip}>
+          {gallery.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setActiveIdx(idx)}
+              className={`${styles.thumbBtn} ${idx === activeIdx ? styles.thumbBtnActive : ''}`}
+              aria-label={`View ${projectTitle} ${item.label}`}
+            >
+              <img src={item.src} alt="" className={styles.thumbImg} loading="lazy" />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 };
@@ -105,7 +129,7 @@ const ProjectLinks = ({ project }) => (
         className={styles.projectLink}
       >
         <GitHubIcon size={16} />
-        <span>{project.githubLabel || 'GitHub Repository'}</span>
+        <span>GitHub Repository</span>
         <ArrowUpRight size={15} className={styles.linkArrow} aria-hidden="true" />
       </a>
     )}
@@ -123,7 +147,7 @@ const ProjectLinks = ({ project }) => (
   </div>
 );
 
-const FeaturedVitaLens = ({ project }) => {
+const FeaturedVitaLens = ({ project, onOpenLightbox }) => {
   const [ref, isIntersecting] = useIntersectionObserver();
 
   return (
@@ -155,18 +179,13 @@ const FeaturedVitaLens = ({ project }) => {
               )}
               <h3 className={styles.featuredTitle}>{project.title}</h3>
             </div>
-            <p className={styles.leadDescription}>{project.description}</p>
+            <p className={styles.leadDescription}>{project.summary}</p>
           </header>
 
           <div className={styles.infoBlock}>
-            <h4 className={styles.blockLabel}>Problem Solved</h4>
-            <p className={styles.bodyText}>{project.problem}</p>
-          </div>
-
-          <div className={styles.infoBlock}>
-            <h4 className={styles.blockLabel}>Key Capabilities</h4>
-            <ul className={styles.capabilitiesGrid}>
-              {project.capabilities.map((item) => (
+            <h4 className={styles.blockLabel}>Key Technical Features</h4>
+            <ul className={styles.capabilitiesList}>
+              {project.highlights.map((item) => (
                 <li key={item} className={styles.capabilityItem}>
                   <Check size={15} className={styles.checkIcon} aria-hidden="true" />
                   <span>{item}</span>
@@ -176,13 +195,13 @@ const FeaturedVitaLens = ({ project }) => {
           </div>
 
           <div className={styles.infoBlock}>
-            <h4 className={styles.blockLabel}>Contributions</h4>
-            <p className={styles.bodyMuted}>{project.contributions}</p>
+            <h4 className={styles.blockLabel}>Development &amp; Implementation</h4>
+            <p className={styles.bodyMuted}>{project.implementation}</p>
           </div>
 
           {project.disclaimer && (
             <div className={styles.prototypeNotice} role="note">
-              <ShieldAlert size={17} className={styles.noticeIcon} aria-hidden="true" />
+              <ShieldAlert size={16} className={styles.noticeIcon} aria-hidden="true" />
               <p>{project.disclaimer}</p>
             </div>
           )}
@@ -200,19 +219,19 @@ const FeaturedVitaLens = ({ project }) => {
         </div>
 
         <div className={styles.featuredMediaCol}>
-          {project.mediaGallery && project.mediaGallery.length > 0 && (
-            <ProjectMediaGallery
-              gallery={project.mediaGallery}
-              projectTitle={project.title}
-            />
-          )}
+          <ProjectMediaGallery
+            gallery={project.mediaGallery}
+            brandAsset={project.brandAsset}
+            projectTitle={project.title}
+            onOpenLightbox={onOpenLightbox}
+          />
         </div>
       </div>
     </article>
   );
 };
 
-const ProjectColumnCard = ({ project, index }) => {
+const ProjectColumnCard = ({ project, index, onOpenLightbox }) => {
   const [ref, isIntersecting] = useIntersectionObserver();
 
   return (
@@ -230,42 +249,25 @@ const ProjectColumnCard = ({ project, index }) => {
       </div>
 
       <div className={styles.cardMediaWrap}>
-        {project.mediaGallery && project.mediaGallery.length > 0 ? (
-          <ProjectMediaGallery
-            gallery={project.mediaGallery}
-            projectTitle={project.title}
-          />
-        ) : project.media ? (
-          <MediaImageFrame
-            src={project.media.src}
-            alt={project.media.alt}
-            caption={project.media.caption}
-            fit="contain"
-          />
-        ) : (
-          <MediaPlaceholderFrame
-            title={project.mediaPlaceholder.title}
-            detail={project.mediaPlaceholder.detail}
-          />
-        )}
+        <ProjectMediaGallery
+          gallery={project.mediaGallery}
+          brandAsset={project.brandAsset}
+          projectTitle={project.title}
+          onOpenLightbox={onOpenLightbox}
+        />
       </div>
 
       <div className={styles.cardBody}>
         <div className={styles.cardMain}>
           <div>
             <h3 className={styles.cardTitle}>{project.title}</h3>
-            <p className={styles.bodyText}>{project.description}</p>
+            <p className={styles.bodyText}>{project.summary}</p>
           </div>
 
           <div className={styles.infoBlock}>
-            <h4 className={styles.blockLabel}>Problem Solved</h4>
-            <p className={styles.bodyMuted}>{project.problem}</p>
-          </div>
-
-          <div className={styles.infoBlock}>
-            <h4 className={styles.blockLabel}>Key Capabilities</h4>
+            <h4 className={styles.blockLabel}>Key Technical Features</h4>
             <ul className={styles.capabilitiesList}>
-              {project.capabilities.map((item) => (
+              {project.highlights.map((item) => (
                 <li key={item} className={styles.capabilityItem}>
                   <Check size={15} className={styles.checkIcon} aria-hidden="true" />
                   <span>{item}</span>
@@ -275,8 +277,8 @@ const ProjectColumnCard = ({ project, index }) => {
           </div>
 
           <div className={styles.infoBlock}>
-            <h4 className={styles.blockLabel}>Contributions</h4>
-            <p className={styles.bodyMuted}>{project.contributions}</p>
+            <h4 className={styles.blockLabel}>Development &amp; Implementation</h4>
+            <p className={styles.bodyMuted}>{project.implementation}</p>
           </div>
         </div>
 
@@ -296,6 +298,26 @@ const ProjectColumnCard = ({ project, index }) => {
 };
 
 const Projects = () => {
+  const [lightboxState, setLightboxState] = useState({
+    isOpen: false,
+    items: [],
+    projectTitle: '',
+    activeIndex: 0,
+  });
+
+  const handleOpenLightbox = (items, projectTitle, activeIndex) => {
+    setLightboxState({
+      isOpen: true,
+      items,
+      projectTitle,
+      activeIndex,
+    });
+  };
+
+  const handleCloseLightbox = () => {
+    setLightboxState((prev) => ({ ...prev, isOpen: false }));
+  };
+
   const featuredProject = PROJECTS.find((p) => p.featured);
   const secondaryProjects = PROJECTS.filter((p) => !p.featured);
 
@@ -308,18 +330,39 @@ const Projects = () => {
             <h2 className="sectionTitle">Featured Projects</h2>
           </div>
           <p className="sectionLead">
-            Three engineering projects spanning healthcare AI prototyping, enterprise ERP systems, and centralized fleet operations.
+            Three independently developed full-stack projects across healthcare AI, enterprise resource planning, and fleet management.
           </p>
         </div>
 
-        {featuredProject && <FeaturedVitaLens project={featuredProject} />}
+        {featuredProject && (
+          <FeaturedVitaLens
+            project={featuredProject}
+            onOpenLightbox={handleOpenLightbox}
+          />
+        )}
 
         <div className={styles.secondaryGrid}>
           {secondaryProjects.map((project, index) => (
-            <ProjectColumnCard key={project.id} project={project} index={index} />
+            <ProjectColumnCard
+              key={project.id}
+              project={project}
+              index={index}
+              onOpenLightbox={handleOpenLightbox}
+            />
           ))}
         </div>
       </div>
+
+      <LightboxModal
+        isOpen={lightboxState.isOpen}
+        projectTitle={lightboxState.projectTitle}
+        items={lightboxState.items}
+        activeIndex={lightboxState.activeIndex}
+        onChangeIndex={(nextIndex) =>
+          setLightboxState((prev) => ({ ...prev, activeIndex: nextIndex }))
+        }
+        onClose={handleCloseLightbox}
+      />
     </section>
   );
 };

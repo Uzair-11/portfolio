@@ -26,6 +26,9 @@ const ICON_MAP = {
 const Skills = () => {
   const [ref, isIntersecting] = useIntersectionObserver();
 
+  const establishedCategories = SKILL_CATEGORIES.filter((c) => !c.isLearning);
+  const learningCategories = SKILL_CATEGORIES.filter((c) => c.isLearning);
+
   return (
     <section id="skills" className="sectionWrap sectionDivider">
       <div className="container">
@@ -35,32 +38,59 @@ const Skills = () => {
             <h2 className="sectionTitle">Skills &amp; Tools</h2>
           </div>
           <p className="sectionLead">
-            Technologies and tools applied across projects, organized by engineering area alongside active learning tracks.
+            Established technologies used in independent projects, kept separate from active learning tracks.
           </p>
         </div>
 
         <div
           ref={ref}
-          className={`${styles.skillsGrid} reveal ${isIntersecting ? 'revealVisible' : ''}`}
+          className={`reveal ${isIntersecting ? 'revealVisible' : ''}`}
         >
-          {SKILL_CATEGORIES.map((category) => {
-            const IconComponent = ICON_MAP[category.iconName] || Code2;
+          <div className={styles.skillsGrid}>
+            {establishedCategories.map((category) => {
+              const IconComponent = ICON_MAP[category.iconName] || Code2;
+
+              return (
+                <div key={category.id} className={styles.categoryBlock}>
+                  <div className={styles.categoryHead}>
+                    <span className={styles.iconMark} aria-hidden="true">
+                      <IconComponent size={17} />
+                    </span>
+                    <h3 className={styles.categoryTitle}>{category.title}</h3>
+                  </div>
+
+                  <ul className={styles.skillList}>
+                    {category.items.map((skill) => (
+                      <li key={skill} className={styles.skillToken}>
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+
+          {learningCategories.map((category) => {
+            const IconComponent = ICON_MAP[category.iconName] || BookOpen;
 
             return (
-              <div
-                key={category.id}
-                className={`${styles.categoryBlock} ${category.isLearning ? styles.learningBlock : ''}`}
-              >
-                <div className={styles.categoryHead}>
-                  <span className={styles.iconMark} aria-hidden="true">
-                    <IconComponent size={17} />
-                  </span>
-                  <h3 className={styles.categoryTitle}>{category.title}</h3>
+              <div key={category.id} className={styles.learningBand}>
+                <div className={styles.learningMeta}>
+                  <div className={styles.categoryHead}>
+                    <span className={styles.iconMark} aria-hidden="true">
+                      <IconComponent size={17} />
+                    </span>
+                    <h3 className={styles.categoryTitle}>{category.title}</h3>
+                  </div>
+                  <p className={styles.learningNote}>
+                    Active study areas kept distinct from established project skills.
+                  </p>
                 </div>
 
                 <ul className={styles.skillList}>
                   {category.items.map((skill) => (
-                    <li key={skill} className={styles.skillToken}>
+                    <li key={skill} className={`${styles.skillToken} ${styles.learningToken}`}>
                       {skill}
                     </li>
                   ))}

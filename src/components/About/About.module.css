@@ -1,7 +1,7 @@
 .aboutLayout {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
-  gap: clamp(2rem, 4vw, 3.75rem);
+  gap: clamp(1.5rem, 3.2vw, 3rem);
   align-items: start;
 }
 
@@ -27,8 +27,8 @@
 .factItem {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.95rem 0;
+  gap: 0.2rem;
+  padding: 0.72rem 0;
   border-bottom: 1px solid var(--border-subtle);
 }
 

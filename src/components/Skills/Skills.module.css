@@ -1,19 +1,15 @@
 .skillsGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2rem 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.4rem 1.25rem;
 }
 
 .categoryBlock {
-  padding-top: 1rem;
+  padding-top: 0.85rem;
   border-top: 2px solid var(--text-primary);
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-}
-
-.learningBlock {
-  border-top-color: var(--accent-primary);
+  gap: 0.68rem;
 }
 
 .categoryHead {
@@ -58,19 +54,44 @@
   background: var(--bg-muted);
 }
 
-.learningBlock .skillToken {
-  border-color: rgba(196, 81, 45, 0.35);
+/* Separated Currently Learning Section */
+.learningBand {
+  margin-top: 1.75rem;
+  padding: 1.05rem 1.25rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--accent-primary);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.5rem;
 }
 
-@media (max-width: 1020px) {
-  .skillsGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.learningMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.learningNote {
+  font-size: 0.825rem;
+  color: var(--text-secondary);
+}
+
+.learningToken {
+  border-color: rgba(196, 81, 45, 0.35);
+  background: var(--bg-main);
 }
 
 @media (max-width: 560px) {
   .skillsGrid {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1.25rem;
+  }
+
+  .learningBand {
+    padding: 1rem;
   }
 }

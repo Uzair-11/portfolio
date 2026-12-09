@@ -14,7 +14,7 @@ const About = () => {
             <h2 className="sectionTitle">About Me</h2>
           </div>
           <p className="sectionLead">
-            Academic foundation, hands-on engineering exposure, and career direction.
+            Final-year Integrated M.Sc. IT student focused on full-stack engineering, enterprise applications, and AI integration.
           </p>
         </div>
 
