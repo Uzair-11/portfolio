@@ -1,73 +1,55 @@
-.aboutGrid {
+.aboutLayout {
   display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
-  gap: 1.5rem;
-  align-items: stretch;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: start;
 }
 
-.bioCard,
-.summaryCard {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 1.75rem;
-}
-
-.bioCard {
+.bioColumn {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 1.1rem;
+  gap: 1.2rem;
 }
 
 .bioParagraph {
-  font-size: 1rem;
-  line-height: 1.75;
+  font-size: 1.0625rem;
+  line-height: 1.8;
   color: var(--text-primary);
+  max-width: 60ch;
 }
 
-.summaryTitle {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--text-heading);
-  margin-bottom: 1rem;
-  padding-bottom: 0.75rem;
+.factsGrid {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.factItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.95rem 0;
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.summaryList {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-.summaryRow {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.summaryLabel {
+.factLabel {
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent-secondary);
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
 }
 
-.summaryValue {
-  font-size: 0.9375rem;
+.factValue {
+  font-size: 0.95rem;
+  font-weight: 500;
   color: var(--text-primary);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 @media (max-width: 860px) {
-  .aboutGrid {
+  .aboutLayout {
     grid-template-columns: 1fr;
-  }
-
-  .bioCard,
-  .summaryCard {
-    padding: 1.4rem;
+    gap: 2rem;
   }
 }

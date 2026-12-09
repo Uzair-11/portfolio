@@ -5,15 +5,15 @@
   width: 100%;
   height: var(--nav-height);
   z-index: 1000;
-  background: rgba(16, 12, 14, 0.88);
-  backdrop-filter: blur(12px);
+  background: var(--bg-main);
   border-bottom: 1px solid var(--border-subtle);
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  transition: background-color var(--duration-base) var(--ease-editorial),
+    border-color var(--duration-base) var(--ease-editorial);
 }
 
 .header.scrolled {
-  background: rgba(16, 12, 14, 0.96);
-  border-bottom-color: var(--border-accent);
+  background: var(--bg-surface);
+  border-bottom-color: var(--border-strong);
 }
 
 .navContainer {
@@ -33,25 +33,24 @@
 }
 
 .brandMonogram {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-surface);
-  border: 1px solid var(--accent-burgundy);
-  color: var(--text-heading);
-  font-family: var(--font-serif);
-  font-size: 1.1rem;
-  font-weight: 700;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-xs);
+  background: var(--text-primary);
+  color: var(--bg-main);
+  font-size: 0.95rem;
+  font-weight: 800;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  border-bottom: 2px solid var(--accent-primary);
 }
 
 .brandText {
   font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-heading);
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
 .desktopNav {
@@ -63,20 +62,44 @@
 .navList {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.35rem;
 }
 
 .navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--text-secondary);
-  padding: 0.35rem 0.15rem;
-  border-bottom: 2px solid transparent;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-base) var(--ease-editorial);
 }
 
 .navLink:hover {
-  color: var(--text-heading);
-  border-bottom-color: var(--accent-secondary);
+  color: var(--text-primary);
+}
+
+.navLink:hover::after,
+.navLinkActive::after {
+  transform: scaleX(1);
+}
+
+.navLinkActive {
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
 .resumeCta {
@@ -94,46 +117,80 @@
   border-radius: var(--radius-sm);
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  color: var(--text-heading);
+  color: var(--text-primary);
   cursor: pointer;
 }
 
 .menuButton:hover {
-  border-color: var(--accent-secondary);
+  border-color: var(--border-strong);
+  background: var(--bg-muted);
 }
 
+/* Smooth Mobile Drawer Animation */
 .mobileDrawer {
   position: absolute;
   top: var(--nav-height);
   left: 0;
   right: 0;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
   background: var(--bg-surface);
-  border-bottom: 1px solid var(--border-subtle);
-  padding: 1rem 1.25rem 1.35rem;
-  box-shadow: var(--shadow-card);
+  border-bottom: 1px solid transparent;
+  transition: grid-template-rows var(--duration-base) var(--ease-editorial),
+    opacity var(--duration-fast) var(--ease-editorial),
+    visibility var(--duration-base) linear,
+    border-color var(--duration-base) var(--ease-editorial);
+}
+
+.mobileDrawerOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  border-bottom-color: var(--border-subtle);
+  box-shadow: var(--shadow-hover);
+}
+
+.mobileDrawerInner {
+  overflow: hidden;
+}
+
+.mobileNavBody {
+  padding: 0.75rem 1.25rem 1.35rem;
 }
 
 .mobileList {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.95rem;
 }
 
 .mobileLink {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   min-height: 44px;
-  padding: 0.5rem 0.75rem;
-  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.35rem;
+  border-bottom: 1px solid var(--bg-muted);
   font-size: 0.95rem;
   font-weight: 500;
-  color: var(--text-primary);
+  color: var(--text-secondary);
 }
 
-.mobileLink:hover {
-  background: var(--bg-surface-elevated);
-  color: var(--text-heading);
+.mobileLink:hover,
+.mobileLinkActive {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.mobileActiveMark {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-primary);
 }
 
 .mobileResumeBtn {

@@ -1,108 +1,185 @@
-.contactCard {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: clamp(1.75rem, 4vw, 3rem);
+.contactGrid {
   display: grid;
-  grid-template-columns: 1.35fr 0.75fr;
-  gap: clamp(1.75rem, 4vw, 3rem);
-  align-items: center;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
 }
 
-.contactContent {
+.typographyCol {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 1.25rem;
 }
 
 .heading {
-  font-size: clamp(1.85rem, 3.6vw, 2.55rem);
-  color: var(--text-heading);
+  font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  color: var(--text-primary);
+  max-width: 18ch;
 }
 
 .supportingText {
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--text-primary);
-  max-width: 58ch;
+  font-size: 1.05rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+  max-width: 56ch;
 }
 
-.infoList {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  padding: 0.25rem 0;
+.detailsList {
+  width: 100%;
+  max-width: 56ch;
+  border-top: 1px solid var(--border-subtle);
 }
 
-.infoItem {
-  display: flex;
+.detailRow {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.detailLabel {
+  display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  font-size: 0.95rem;
-  color: var(--text-primary);
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
 }
 
-.infoIcon {
-  color: var(--accent-secondary);
+.detailIcon {
+  color: var(--accent-text);
   flex-shrink: 0;
 }
 
-.infoLink {
-  color: var(--text-heading);
+.detailLink {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  border-bottom: 1px solid transparent;
   word-break: break-word;
 }
 
-.infoLink:hover {
-  color: var(--accent-secondary);
-  text-decoration: underline;
+.detailLink:hover {
+  border-bottom-color: var(--accent-primary);
 }
 
-.actionRow {
+.detailValue {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.actionsWrap {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 0.85rem 1.15rem;
   margin-top: 0.35rem;
 }
 
-.photoColumn {
+.profileLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.profileLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.profileLink:hover {
+  color: var(--accent-text);
+  border-bottom-color: var(--accent-primary);
+}
+
+.linkArrow {
+  transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+.profileLink:hover .linkArrow {
+  transform: translate(2px, -2px);
+}
+
+/* Portrait Column */
+.portraitCol {
   display: flex;
   justify-content: flex-end;
 }
 
-.photoFrame {
+.portraitFigure {
   width: 100%;
-  max-width: 260px;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-md);
-  background: var(--bg-main);
+  max-width: 280px;
+  background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+}
+
+.portraitFrame {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: var(--bg-muted);
+  border-radius: var(--radius-xs);
   overflow: hidden;
 }
 
-.photoImg {
+.portraitImg {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top center;
 }
 
+.portraitCaption {
+  padding-top: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
 @media (max-width: 880px) {
-  .contactCard {
+  .contactGrid {
     grid-template-columns: 1fr;
+    gap: 2rem;
   }
 
-  .photoColumn {
+  .portraitCol {
     justify-content: flex-start;
   }
 
-  .photoFrame {
-    max-width: 210px;
+  .portraitFigure {
+    max-width: 220px;
+  }
+
+  .portraitFrame {
     aspect-ratio: 1 / 1;
   }
 }
 
-@media (max-width: 520px) {
-  .actionRow a {
+@media (max-width: 540px) {
+  .detailRow {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .actionsWrap :global(.btnPrimary),
+  .actionsWrap :global(.btnSecondary) {
     flex: 1 1 100%;
   }
 }

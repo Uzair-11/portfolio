@@ -3,7 +3,7 @@ import useIntersectionObserver from '../../hooks/useIntersectionObserver';
 import styles from './About.module.css';
 
 const About = () => {
-  const [ref, isIntersecting] = useIntersectionObserver({ threshold: 0.1 });
+  const [ref, isIntersecting] = useIntersectionObserver();
 
   return (
     <section id="about" className="sectionWrap sectionDivider">
@@ -14,15 +14,15 @@ const About = () => {
             <h2 className="sectionTitle">About Me</h2>
           </div>
           <p className="sectionLead">
-            Academic background, practical project exposure, and career focus.
+            Academic foundation, hands-on engineering exposure, and career direction.
           </p>
         </div>
 
         <div
           ref={ref}
-          className={`${styles.aboutGrid} reveal ${isIntersecting ? 'revealVisible' : ''}`}
+          className={`${styles.aboutLayout} reveal ${isIntersecting ? 'revealVisible' : ''}`}
         >
-          <div className={styles.bioCard}>
+          <div className={styles.bioColumn}>
             {ABOUT_CONTENT.paragraphs.map((paragraph, index) => (
               <p key={index} className={styles.bioParagraph}>
                 {paragraph}
@@ -30,17 +30,14 @@ const About = () => {
             ))}
           </div>
 
-          <aside className={styles.summaryCard} aria-label="Profile overview">
-            <h3 className={styles.summaryTitle}>Snapshot</h3>
-            <dl className={styles.summaryList}>
-              {ABOUT_CONTENT.highlights.map((item) => (
-                <div key={item.label} className={styles.summaryRow}>
-                  <dt className={styles.summaryLabel}>{item.label}</dt>
-                  <dd className={styles.summaryValue}>{item.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </aside>
+          <dl className={styles.factsGrid} aria-label="Profile overview">
+            {ABOUT_CONTENT.highlights.map((item) => (
+              <div key={item.label} className={styles.factItem}>
+                <dt className={styles.factLabel}>{item.label}</dt>
+                <dd className={styles.factValue}>{item.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

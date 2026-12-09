@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { NAV_LINKS, PROFILE } from '../../data/portfolioData';
+import useActiveSection from '../../hooks/useActiveSection';
 import { scrollToSection } from '../../utils/scrollToSection';
 import styles from './Navbar.module.css';
 
@@ -8,9 +9,12 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const sectionIds = useMemo(() => NAV_LINKS.map((item) => item.id), []);
+  const activeSection = useActiveSection(sectionIds);
+
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 18);
     };
 
     const handleKeyDown = (event) => {
@@ -19,6 +23,7 @@ const Navbar = () => {
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('keydown', handleKeyDown);
     return () => {
@@ -46,17 +51,21 @@ const Navbar = () => {
 
         <nav className={styles.desktopNav} aria-label="Primary navigation">
           <ul className={styles.navList}>
-            {NAV_LINKS.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  className={styles.navLink}
-                  onClick={(e) => handleNavClick(e, item.id)}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {NAV_LINKS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
+                    aria-current={isActive ? 'location' : undefined}
+                    onClick={(e) => handleNavClick(e, item.id)}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
 
           <a
@@ -66,7 +75,7 @@ const Navbar = () => {
             download="Shaikh_Mohammed_Uzer_Resume.pdf"
             className={`btnPrimary ${styles.resumeCta}`}
           >
-            <Download size={16} aria-hidden="true" />
+            <Download size={15} aria-hidden="true" />
             <span>Download Resume</span>
           </a>
         </nav>
@@ -86,35 +95,44 @@ const Navbar = () => {
       <div
         id="mobile-navigation"
         className={`${styles.mobileDrawer} ${menuOpen ? styles.mobileDrawerOpen : ''}`}
-        hidden={!menuOpen}
+        aria-hidden={!menuOpen}
       >
-        <nav aria-label="Mobile navigation">
-          <ul className={styles.mobileList}>
-            {NAV_LINKS.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  className={styles.mobileLink}
-                  onClick={(e) => handleNavClick(e, item.id)}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <div className={styles.mobileDrawerInner}>
+          <nav aria-label="Mobile navigation" className={styles.mobileNavBody}>
+            <ul className={styles.mobileList}>
+              {NAV_LINKS.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      tabIndex={menuOpen ? 0 : -1}
+                      className={`${styles.mobileLink} ${isActive ? styles.mobileLinkActive : ''}`}
+                      aria-current={isActive ? 'location' : undefined}
+                      onClick={(e) => handleNavClick(e, item.id)}
+                    >
+                      <span>{item.label}</span>
+                      {isActive && <span className={styles.mobileActiveMark} aria-hidden="true" />}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
 
-          <a
-            href={PROFILE.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            download="Shaikh_Mohammed_Uzer_Resume.pdf"
-            className={`btnPrimary ${styles.mobileResumeBtn}`}
-            onClick={() => setMenuOpen(false)}
-          >
-            <Download size={16} aria-hidden="true" />
-            <span>Download Resume</span>
-          </a>
-        </nav>
+            <a
+              href={PROFILE.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              download="Shaikh_Mohammed_Uzer_Resume.pdf"
+              tabIndex={menuOpen ? 0 : -1}
+              className={`btnPrimary ${styles.mobileResumeBtn}`}
+              onClick={() => setMenuOpen(false)}
+            >
+              <Download size={16} aria-hidden="true" />
+              <span>Download Resume</span>
+            </a>
+          </nav>
+        </div>
       </div>
     </header>
   );

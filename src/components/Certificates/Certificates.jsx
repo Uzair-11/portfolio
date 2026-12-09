@@ -1,22 +1,37 @@
 import { useState } from 'react';
-import { Award, ChevronDown, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { CERTIFICATION_GROUPS } from '../../data/portfolioData';
 import useIntersectionObserver from '../../hooks/useIntersectionObserver';
 import styles from './Certificates.module.css';
 
+const CertificateCard = ({ cert, interactive = true }) => (
+  <article className={styles.certCard}>
+    <div className={styles.certMain}>
+      <span className={styles.certIssuerLabel}>{cert.issuerLabel}</span>
+      <h4 className={styles.certTitle}>{cert.title}</h4>
+    </div>
+
+    <a
+      href={cert.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={interactive ? 0 : -1}
+      className={styles.verifyLink}
+    >
+      <span>View Certificate</span>
+      <ArrowUpRight size={14} className={styles.linkArrow} aria-hidden="true" />
+    </a>
+  </article>
+);
+
 const Certificates = () => {
   const [showAll, setShowAll] = useState(false);
-  const [ref, isIntersecting] = useIntersectionObserver({ threshold: 0.08 });
+  const [ref, isIntersecting] = useIntersectionObserver();
 
   const totalCount = CERTIFICATION_GROUPS.reduce(
     (sum, group) => sum + group.items.length,
     0
   );
-
-  const visibleGroups = CERTIFICATION_GROUPS.map((group) => ({
-    ...group,
-    items: showAll ? group.items : group.items.filter((item) => item.priority),
-  })).filter((group) => group.items.length > 0);
 
   return (
     <section id="certifications" className="sectionWrap sectionDivider">
@@ -27,7 +42,7 @@ const Certificates = () => {
             <h2 className="sectionTitle">Certifications</h2>
           </div>
           <p className="sectionLead">
-            {totalCount} verified credentials across AI, relational databases, software testing, cybersecurity, and programming.
+            {totalCount} verified certificates across generative AI, relational databases, software testing, cybersecurity, and programming.
           </p>
         </div>
 
@@ -36,42 +51,49 @@ const Certificates = () => {
           ref={ref}
           className={`${styles.groupsWrap} reveal ${isIntersecting ? 'revealVisible' : ''}`}
         >
-          {visibleGroups.map((group) => (
-            <div key={group.issuer} className={styles.issuerGroup}>
-              <div className={styles.issuerHeader}>
-                <h3 className={styles.issuerTitle}>{group.issuer}</h3>
-                <span className={styles.issuerCount}>
-                  {group.items.length} {group.items.length === 1 ? 'credential' : 'credentials'}
-                </span>
-              </div>
+          {CERTIFICATION_GROUPS.map((group) => {
+            const primaryItems = group.items.filter((item) => item.priority);
+            const extraItems = group.items.filter((item) => !item.priority);
+            const shownCount = showAll ? group.items.length : primaryItems.length;
 
-              <div className={styles.certGrid}>
-                {group.items.map((cert) => (
-                  <article key={cert.title} className={styles.certCard}>
-                    <div className={styles.certTop}>
-                      <div className={styles.certMetaRow}>
-                        <span className={styles.certIcon} aria-hidden="true">
-                          <Award size={16} />
-                        </span>
-                        <span className={styles.certIssuerLabel}>{cert.issuerLabel}</span>
-                      </div>
-                      <h4 className={styles.certTitle}>{cert.title}</h4>
-                    </div>
+            return (
+              <div key={group.issuer} className={styles.issuerSection}>
+                <div className={styles.issuerColumn}>
+                  <h3 className={styles.issuerTitle}>{group.issuer}</h3>
+                  <span className={styles.issuerCount}>
+                    {shownCount} of {group.items.length} shown
+                  </span>
+                </div>
 
-                    <a
-                      href={cert.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.verifyLink}
+                <div className={styles.cardsColumn}>
+                  <div className={styles.certGrid}>
+                    {primaryItems.map((cert) => (
+                      <CertificateCard key={cert.title} cert={cert} interactive />
+                    ))}
+                  </div>
+
+                  {extraItems.length > 0 && (
+                    <div
+                      className={`${styles.extraWrap} ${showAll ? styles.extraWrapOpen : ''}`}
+                      aria-hidden={!showAll}
                     >
-                      <span>View Certificate</span>
-                      <ExternalLink size={14} aria-hidden="true" />
-                    </a>
-                  </article>
-                ))}
+                      <div className={styles.extraInner}>
+                        <div className={`${styles.certGrid} ${styles.extraGrid}`}>
+                          {extraItems.map((cert) => (
+                            <CertificateCard
+                              key={cert.title}
+                              cert={cert}
+                              interactive={showAll}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className={styles.toggleRow}>
@@ -88,7 +110,7 @@ const Certificates = () => {
                 : `View All ${totalCount} Certifications`}
             </span>
             <ChevronDown
-              size={17}
+              size={16}
               className={`${styles.chevron} ${showAll ? styles.chevronOpen : ''}`}
               aria-hidden="true"
             />

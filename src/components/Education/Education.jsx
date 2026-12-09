@@ -4,7 +4,7 @@ import useIntersectionObserver from '../../hooks/useIntersectionObserver';
 import styles from './Education.module.css';
 
 const Education = () => {
-  const [ref, isIntersecting] = useIntersectionObserver({ threshold: 0.1 });
+  const [ref, isIntersecting] = useIntersectionObserver();
 
   return (
     <section id="education" className="sectionWrap sectionDivider">
@@ -15,37 +15,40 @@ const Education = () => {
             <h2 className="sectionTitle">Education</h2>
           </div>
           <p className="sectionLead">
-            Current university degree program and expected graduation timeline.
+            Current university degree program and graduation timeline.
           </p>
         </div>
 
-        <article
+        <ol
           ref={ref}
-          className={`${styles.educationCard} reveal ${isIntersecting ? 'revealVisible' : ''}`}
+          className={`${styles.timeline} ${isIntersecting ? styles.timelineVisible : ''}`}
         >
-          <div className={styles.cardMain}>
-            <div className={styles.iconWrap} aria-hidden="true">
-              <GraduationCap size={24} />
+          <li className={styles.timelineItem}>
+            <div className={styles.timelineRail} aria-hidden="true">
+              <span className={styles.timelineNode} />
+              <span className={styles.timelineLine} />
             </div>
 
-            <div className={styles.details}>
-              <div className={styles.statusRow}>
-                <span className={styles.statusBadge}>{EDUCATION.status}</span>
-                <span className={styles.timeline}>
-                  <Calendar size={15} aria-hidden="true" />
-                  <span>Expected Completion: {EDUCATION.expectedCompletion}</span>
-                </span>
+            <div className={styles.timelineAside}>
+              <span className={styles.statusLabel}>{EDUCATION.status}</span>
+              <span className={styles.completionDate}>
+                <Calendar size={14} aria-hidden="true" />
+                <span>Expected {EDUCATION.expectedCompletion}</span>
+              </span>
+            </div>
+
+            <div className={styles.timelineContent}>
+              <div className={styles.programRow}>
+                <GraduationCap size={19} className={styles.programIcon} aria-hidden="true" />
+                <h3 className={styles.programTitle}>{EDUCATION.program}</h3>
               </div>
-
-              <h3 className={styles.programTitle}>{EDUCATION.program}</h3>
-
               <p className={styles.institution}>
-                <MapPin size={16} className={styles.locationIcon} aria-hidden="true" />
+                <MapPin size={15} className={styles.institutionIcon} aria-hidden="true" />
                 <span>{EDUCATION.institution}</span>
               </p>
             </div>
-          </div>
-        </article>
+          </li>
+        </ol>
       </div>
     </section>
   );

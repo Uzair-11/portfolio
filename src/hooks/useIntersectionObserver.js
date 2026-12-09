@@ -21,7 +21,10 @@ const useIntersectionObserver = (options = {}) => {
           setIsIntersecting(false);
         }
       },
-      { threshold: options.threshold || 0.1, rootMargin: options.rootMargin || '0px' }
+      {
+        threshold: options.threshold ?? 0.05,
+        rootMargin: options.rootMargin ?? '0px 0px -24px 0px',
+      }
     );
 
     observer.observe(element);

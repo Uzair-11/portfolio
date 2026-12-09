@@ -1,4 +1,13 @@
 import vitalensLogo from '../assets/vitalens.png';
+import vitalensDashboard from '../assets/vitalens-dashboard.png';
+import vitalensArchitecture from '../assets/vitalens-architecture.jpg';
+import vitalensMobileAnalysis from '../assets/vitalens-mobile-analysis.jpg';
+import vitalensMobileSpecialist from '../assets/vitalens-mobile-specialist.jpg';
+import axiomerpPreview from '../assets/axiomerp-preview.jpg';
+import drivemateFleet from '../assets/drivemate-fleet.png';
+import drivemateExpeditions from '../assets/drivemate-expeditions.png';
+import drivemateOwner from '../assets/drivemate-owner.png';
+import drivemateStaffSos from '../assets/drivemate-staff-sos.png';
 
 export const PROFILE = {
   name: 'Shaikh Mohammed Uzer',
@@ -15,7 +24,7 @@ export const PROFILE = {
   githubUrl: 'https://github.com/Uzair-11',
   linkedinUrl: 'https://www.linkedin.com/in/uzershaikh76',
   resumeUrl:
-    'https://ik.imagekit.io/8wguvwsuie/certificates/Resumes/Shaikh_Mohammed_Uzer_Resume.pdf?updatedAt=1791541479384',
+    'https://ik.imagekit.io/8wguvwsuie/certificates/Resumes/Shaikh_Mohammed_Uzer_Resume%20.pdf',
 };
 
 export const NAV_LINKS = [
@@ -47,7 +56,7 @@ export const PROJECTS = [
     featured: true,
     title: 'VitaLens',
     category: 'Healthcare AI / Full-Stack Application',
-    status: 'Healthcare AI Prototype — Active Development',
+    status: 'Healthcare AI Prototype — V1 Complete',
     problem:
       'Medical lab reports often present dense clinical biomarker values that are hard for patients to interpret and map to the right medical specialty.',
     description:
@@ -68,16 +77,40 @@ export const PROJECTS = [
     ],
     tech: ['Python', 'FastAPI', 'PyTorch', 'PostgreSQL', 'React Native', 'Expo', 'Docker'],
     contributions:
-      'Full-stack & AI prototype development — specific individual module breakdown pending verification.',
+      'Built as part of Group 16 (LJ University) across the React Native/Expo mobile workflows, React admin portal, FastAPI backend services, and PyTorch specialty triage pipeline.',
     logo: vitalensLogo,
-    mediaPlaceholders: [
+    mediaGallery: [
       {
-        title: 'Application Screenshots',
-        detail: 'Patient mobile screens, biomarker flags, and appointment flow captures pending upload.',
+        id: 'dashboard',
+        label: 'Admin Portal',
+        src: vitalensDashboard,
+        alt: 'VitaLens Admin and Doctor Operational Dashboard showing metrics and subsystem health',
+        caption: 'Admin & Doctor Web Portal — Operational Dashboard & Subsystem Health',
+        fit: 'contain',
       },
       {
-        title: 'System Architecture & Demo',
-        detail: 'FastAPI, PyTorch, PostgreSQL, and Expo mobile pipeline diagram & walkthrough space.',
+        id: 'architecture',
+        label: 'Architecture',
+        src: vitalensArchitecture,
+        alt: 'VitaLens 4-layer system architecture connecting mobile, React web portal, FastAPI gateway, PyTorch pipeline, and PostgreSQL',
+        caption: '4-Layer System Architecture — Client, FastAPI Gateway, ML Pipeline & Data Layer',
+        fit: 'contain',
+      },
+      {
+        id: 'mobile-analysis',
+        label: 'Report UI',
+        src: vitalensMobileAnalysis,
+        alt: 'VitaLens mobile screen showing extracted clinical findings and biomarker range flags',
+        caption: 'Mobile App — Lab Report Analysis & Key Clinical Findings',
+        fit: 'contain',
+      },
+      {
+        id: 'mobile-specialist',
+        label: 'Specialist UI',
+        src: vitalensMobileSpecialist,
+        alt: 'VitaLens mobile screen showing specialist recommendation with clinical guidance and safety notice',
+        caption: 'Mobile App — AI Specialist Recommendation & Safety Notice',
+        fit: 'contain',
       },
     ],
     githubUrl: 'https://github.com/Uzair-11/vitalens',
@@ -103,9 +136,10 @@ export const PROJECTS = [
     tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'PostgreSQL'],
     contributions:
       'Designed ERP workflows, RBAC boundaries, and database architecture for multi-tenant ledger and procurement modules.',
-    mediaPlaceholder: {
-      title: 'AxiomERP Screenshot Placeholder',
-      detail: 'Procurement lifecycle, 3-way matching, and double-entry ledger UI capture pending upload.',
+    media: {
+      src: axiomerpPreview,
+      alt: 'AxiomERP representative dashboard UI styled from its design system showing pending tasks, business overview KPIs, and 3-way matching table',
+      caption: 'Representative UI visualization styled from AxiomERP Design System & README',
     },
     githubUrl: 'https://github.com/Uzair-11/AxiomERP',
     demoUrl: null,
@@ -131,13 +165,42 @@ export const PROJECTS = [
     ],
     tech: ['Angular', 'Node.js', 'Express.js', 'MongoDB'],
     contributions:
-      'Full-stack vehicle rental and fleet workflows — detailed individual module breakdown pending verification.',
-    mediaPlaceholder: {
-      title: 'DriveMate Screenshot Placeholder',
-      detail: 'Fleet catalog, booking calendar, and role-based operations UI capture pending upload.',
-    },
-    githubUrl: 'https://github.com/Uzair-11',
-    githubLabel: 'GitHub Profile',
+      'Team Lead (3-member team) — developed Angular customer, staff, and owner portal views, fleet and hub logistics, expedition booking hold-state flows, Razorpay payment verification, and owner analytics.',
+    mediaGallery: [
+      {
+        id: 'fleet',
+        label: 'Fleet Catalog',
+        src: drivemateFleet,
+        alt: 'DriveMate self-drive fleet catalog with hub, transmission, and drivetrain filters',
+        caption: 'Fleet Discovery Catalog — Real-time hub, fuel, and drivetrain filtering',
+        fit: 'contain',
+      },
+      {
+        id: 'expeditions',
+        label: 'Road Trips',
+        src: drivemateExpeditions,
+        alt: 'DriveMate curated road trips and multi-day expedition packages',
+        caption: 'Curated Expeditions — Multi-day routes, starting hubs, and package itineraries',
+        fit: 'contain',
+      },
+      {
+        id: 'owner',
+        label: 'Owner Portal',
+        src: drivemateOwner,
+        alt: 'DriveMate Executive Owner Command Center managing vehicles, hubs, and statuses',
+        caption: 'Executive Owner Command Center — Fleet inventory, hubs, and status controls',
+        fit: 'contain',
+      },
+      {
+        id: 'staff-sos',
+        label: 'Roadside SOS',
+        src: drivemateStaffSos,
+        alt: 'DriveMate staff portal showing field roadside emergency assistance missions',
+        caption: 'Staff Portal — Highway Roadside Emergency SOS & Recovery Dispatches',
+        fit: 'contain',
+      },
+    ],
+    githubUrl: 'https://github.com/Uzair-11/DriveMate',
     demoUrl: null,
   },
 ];

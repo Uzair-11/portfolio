@@ -1,7 +1,7 @@
 .footer {
   border-top: 1px solid var(--border-subtle);
-  background: var(--bg-main);
-  padding: 2rem 0 2.5rem;
+  background: var(--bg-surface);
+  padding: 2.25rem 0;
 }
 
 .footerInner {
@@ -9,10 +9,10 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1.25rem;
+  gap: 1.5rem 2rem;
 }
 
-.footerLeft {
+.footerIdentity {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -20,8 +20,8 @@
 
 .footerName {
   font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-heading);
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .footerMeta {
@@ -32,37 +32,43 @@
 .footerNav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.9rem 1.25rem;
+  gap: 0.65rem 1.25rem;
 }
 
 .footerLink {
   font-size: 0.85rem;
+  font-weight: 500;
   color: var(--text-secondary);
 }
 
 .footerLink:hover {
-  color: var(--text-heading);
+  color: var(--accent-text);
 }
 
 .footerSocials {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 1rem;
 }
 
-.iconBtn {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  color: var(--text-secondary);
+.socialBtn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
 }
 
-.iconBtn:hover {
-  border-color: var(--accent-secondary);
-  color: var(--text-heading);
+.socialBtn:hover {
+  color: var(--accent-text);
+}
+
+.arrow {
+  transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+.socialBtn:hover .arrow {
+  transform: translate(2px, -2px);
 }

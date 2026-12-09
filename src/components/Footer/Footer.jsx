@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import { NAV_LINKS, PROFILE } from '../../data/portfolioData';
 import { scrollToSection } from '../../utils/scrollToSection';
 import { GitHubIcon, LinkedInIcon } from '../Icons/SocialIcons';
@@ -9,10 +10,10 @@ const Footer = () => {
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.footerInner}`}>
-        <div className={styles.footerLeft}>
+        <div className={styles.footerIdentity}>
           <p className={styles.footerName}>{PROFILE.name}</p>
           <p className={styles.footerMeta}>
-            &copy; {currentYear} {PROFILE.name} &bull; {PROFILE.location}
+            &copy; {currentYear} &bull; {PROFILE.role} &bull; {PROFILE.location}
           </p>
         </div>
 
@@ -34,19 +35,23 @@ const Footer = () => {
             href={PROFILE.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={styles.iconBtn}
-            aria-label="GitHub"
+            className={styles.socialBtn}
+            aria-label="GitHub Profile"
           >
-            <GitHubIcon size={17} />
+            <GitHubIcon size={16} />
+            <span>GitHub</span>
+            <ArrowUpRight size={13} className={styles.arrow} aria-hidden="true" />
           </a>
           <a
             href={PROFILE.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={styles.iconBtn}
-            aria-label="LinkedIn"
+            className={styles.socialBtn}
+            aria-label="LinkedIn Profile"
           >
-            <LinkedInIcon size={17} />
+            <LinkedInIcon size={16} />
+            <span>LinkedIn</span>
+            <ArrowUpRight size={13} className={styles.arrow} aria-hidden="true" />
           </a>
         </div>
       </div>

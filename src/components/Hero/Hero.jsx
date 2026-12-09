@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Download, GraduationCap, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Download, GraduationCap, MapPin } from 'lucide-react';
 import { PROFILE } from '../../data/portfolioData';
 import { scrollToSection } from '../../utils/scrollToSection';
 import { GitHubIcon, LinkedInIcon } from '../Icons/SocialIcons';
@@ -18,28 +18,33 @@ const Hero = () => {
     <section id="home" className={styles.hero}>
       <div className={`container ${styles.heroGrid}`}>
         <div className={styles.heroContent}>
-          <div className={styles.availabilityPill}>
-            <span className={styles.statusDot} aria-hidden="true" />
-            <span>{PROFILE.availability}</span>
+          <div className={`${styles.availabilityRow} ${styles.stagger1}`}>
+            <span className={styles.statusIndicator} aria-hidden="true">
+              <span className={styles.statusDot} />
+            </span>
+            <span className={styles.availabilityText}>{PROFILE.availability}</span>
           </div>
 
-          <h1 className={styles.name}>{PROFILE.name}</h1>
-          <p className={styles.designation}>{PROFILE.role}</p>
+          <div className={styles.titleGroup}>
+            <h1 className={`${styles.name} ${styles.stagger2}`}>{PROFILE.name}</h1>
+            <p className={`${styles.designation} ${styles.stagger2}`}>{PROFILE.role}</p>
+          </div>
 
-          <p className={styles.intro}>{PROFILE.heroIntro}</p>
+          <p className={`${styles.intro} ${styles.stagger3}`}>{PROFILE.heroIntro}</p>
 
-          <ul className={styles.metaList}>
+          <ul className={`${styles.metaList} ${styles.stagger3}`}>
             <li className={styles.metaItem}>
-              <GraduationCap size={17} className={styles.metaIcon} aria-hidden="true" />
+              <GraduationCap size={16} className={styles.metaIcon} aria-hidden="true" />
               <span>{PROFILE.academicLine}</span>
             </li>
+            <li className={styles.metaSeparator} aria-hidden="true">/</li>
             <li className={styles.metaItem}>
-              <MapPin size={17} className={styles.metaIcon} aria-hidden="true" />
+              <MapPin size={16} className={styles.metaIcon} aria-hidden="true" />
               <span>{PROFILE.institution}</span>
             </li>
           </ul>
 
-          <div className={styles.ctaRow}>
+          <div className={`${styles.ctaRow} ${styles.stagger4}`}>
             <a
               href={PROFILE.resumeUrl}
               target="_blank"
@@ -47,7 +52,7 @@ const Hero = () => {
               download="Shaikh_Mohammed_Uzer_Resume.pdf"
               className="btnPrimary"
             >
-              <Download size={17} aria-hidden="true" />
+              <Download size={16} aria-hidden="true" />
               <span>Download Resume</span>
             </a>
 
@@ -57,19 +62,20 @@ const Hero = () => {
               onClick={(e) => scrollToSection(e, 'projects')}
             >
               <span>View Projects</span>
-              <ArrowRight size={17} aria-hidden="true" />
+              <ArrowRight size={16} className="btnArrow" aria-hidden="true" />
             </a>
 
             <a
               href="#contact"
-              className="btnSecondary"
+              className={styles.textCta}
               onClick={(e) => scrollToSection(e, 'contact')}
             >
               <span>Contact Me</span>
+              <ArrowRight size={15} className={styles.inlineArrow} aria-hidden="true" />
             </a>
           </div>
 
-          <div className={styles.socialRow}>
+          <div className={`${styles.socialRow} ${styles.stagger4}`}>
             <a
               href={PROFILE.githubUrl}
               target="_blank"
@@ -77,9 +83,11 @@ const Hero = () => {
               className={styles.socialLink}
               aria-label="GitHub Profile"
             >
-              <GitHubIcon size={18} />
+              <GitHubIcon size={16} />
               <span>GitHub</span>
+              <ArrowUpRight size={14} className={styles.socialArrow} aria-hidden="true" />
             </a>
+
             <a
               href={PROFILE.linkedinUrl}
               target="_blank"
@@ -87,22 +95,29 @@ const Hero = () => {
               className={styles.socialLink}
               aria-label="LinkedIn Profile"
             >
-              <LinkedInIcon size={18} />
+              <LinkedInIcon size={16} />
               <span>LinkedIn</span>
+              <ArrowUpRight size={14} className={styles.socialArrow} aria-hidden="true" />
             </a>
           </div>
         </div>
 
-        <div className={styles.portraitColumn}>
-          <div className={styles.portraitFrame}>
-            <img
-              src={imgSrc}
-              alt="Portrait of Shaikh Mohammed Uzer"
-              className={styles.portraitImg}
-              onError={handleImageError}
-              decoding="async"
-            />
-          </div>
+        <div className={`${styles.portraitColumn} ${styles.staggerPortrait}`}>
+          <figure className={styles.portraitFigure}>
+            <div className={styles.portraitFrame}>
+              <img
+                src={imgSrc}
+                alt="Portrait of Shaikh Mohammed Uzer"
+                className={styles.portraitImg}
+                onError={handleImageError}
+                decoding="async"
+              />
+            </div>
+            <figcaption className={styles.portraitCaption}>
+              <span>{PROFILE.location}</span>
+              <span>MSc IT · 2027</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
