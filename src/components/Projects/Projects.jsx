@@ -2,7 +2,6 @@ import { useState } from 'react';
 import {
   ArrowUpRight,
   Check,
-  Clock,
   Maximize2,
   ShieldAlert,
 } from 'lucide-react';
@@ -27,10 +26,6 @@ const ProjectMediaGallery = ({ gallery = [], brandAsset, projectTitle, onOpenLig
               loading="lazy"
               decoding="async"
             />
-            <span className={styles.pendingCaptureTag}>
-              <Clock size={13} aria-hidden="true" />
-              <span>Screenshots Pending</span>
-            </span>
           </div>
         </div>
         {brandAsset.note && (

@@ -24,6 +24,18 @@ const LightboxModal = ({
       closeButtonRef.current?.focus();
     });
 
+    return () => {
+      window.cancelAnimationFrame(focusTimer);
+      document.body.style.overflow = prevOverflow;
+      if (previousFocusRef.current instanceof HTMLElement) {
+        previousFocusRef.current.focus();
+      }
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         onClose();
@@ -39,12 +51,7 @@ const LightboxModal = ({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      window.cancelAnimationFrame(focusTimer);
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = prevOverflow;
-      if (previousFocusRef.current instanceof HTMLElement) {
-        previousFocusRef.current.focus();
-      }
     };
   }, [isOpen, items.length, activeIndex, onChangeIndex, onClose]);
 

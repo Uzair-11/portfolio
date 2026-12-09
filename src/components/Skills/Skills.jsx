@@ -84,7 +84,7 @@ const Skills = () => {
                     <h3 className={styles.categoryTitle}>{category.title}</h3>
                   </div>
                   <p className={styles.learningNote}>
-                    Active study areas kept distinct from established project skills.
+                    Active study area kept distinct from established project skills.
                   </p>
                 </div>
 

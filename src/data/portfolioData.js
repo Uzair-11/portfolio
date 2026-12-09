@@ -58,18 +58,18 @@ export const PROJECTS = [
     category: 'Healthcare AI / Full-Stack Application',
     status: 'Independent Project · Healthcare AI Prototype (V1 Complete)',
     summary:
-      'AI-powered healthcare platform prototype that extracts biomarkers from PDF and photo lab reports, flags abnormal values in plain language, and recommends appropriate medical specialties.',
+      'AI-powered healthcare platform prototype that extracts biomarkers from PDF and photo lab reports, flags out-of-range values in plain language, and recommends appropriate medical specialties.',
     disclaimer:
       'Prototype notice: Built for informational report understanding and specialty guidance — not a clinically validated diagnostic tool or substitute for a qualified physician.',
     highlights: [
-      '4-tier OCR & biomarker extraction (pdfplumber, pypdf, EasyOCR) with abnormality flags and longitudinal trend comparison.',
-      'PyTorch specialty recommendation paired with rule-based safety and emergency interception.',
-      'Patient report dashboard, doctor discovery, and appointment scheduling via React Native/Expo mobile client.',
-      'Admin & doctor web workspace backed by async FastAPI microservices, PostgreSQL, and SHA-256 file integrity checks.',
+      'Multi-tier document parsing & OCR (pdfplumber, pypdf, EasyOCR) to normalize biomarkers, flag abnormal results, and track longitudinal trends.',
+      'PyTorch neural specialty recommendation paired with grounded explanations and rule-based emergency safety overrides.',
+      'Patient dashboard, report history, doctor directory, and 30-day appointment scheduling via React Native and Expo.',
+      'Admin and doctor web portal backed by an async FastAPI REST backend, PostgreSQL, SHA-256/magic-byte file verification, and audit logging.',
     ],
     tech: ['Python', 'FastAPI', 'PyTorch', 'PostgreSQL', 'React Native', 'Expo', 'Docker'],
     implementation:
-      'Independently architected and implemented the FastAPI backend, SQLAlchemy/PostgreSQL schema, OCR biomarker parsing pipeline, PyTorch triage integration, React Native/Expo mobile application, and React admin portal.',
+      'Independently designed and implemented the FastAPI REST backend, SQLAlchemy/PostgreSQL schema, OCR biomarker parsing pipeline, PyTorch triage integration, React Native/Expo mobile client, and React admin portal.',
     logo: vitalensLogo,
     mediaGallery: [
       {
@@ -113,21 +113,21 @@ export const PROJECTS = [
     featured: false,
     title: 'AxiomERP',
     category: 'Enterprise Resource Planning (ERP)',
-    status: 'Independent Project · In Active Development',
+    status: 'Independent Project · Active Development',
     summary:
-      'Multi-tenant enterprise resource planning application designed around SME business onboarding, inventory tracking, supplier coordination, and procurement workflows.',
+      'Multi-tenant ERP and procurement application designed for SME business onboarding, catalog and inventory tracking, supplier coordination, and purchasing workflows.',
     highlights: [
-      'Multi-tenant business onboarding, workspace switching, and JWT/OTP authentication flows.',
-      'Product catalog, categories and units, supplier records, and inventory transaction APIs.',
-      'Procurement purchase-order lifecycle management and goods receipt tracking built on Express and Mongoose.',
+      'Multi-tenant business onboarding, workspace switching, email OTP verification, and JWT authentication.',
+      'Product catalog, categories and units of measure, supplier directory, and inventory transaction logs.',
+      'Purchase-order lifecycle workflows, shipment tracking, goods receipt notes (GRN), and 3-way invoice mismatch validation.',
     ],
     tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose'],
     implementation:
-      'Independently designed and built the Express REST APIs, Mongoose multi-tenant data models, authentication/business-onboarding backend, and React workspace views.',
+      'Independently designed and built the Express REST APIs, multi-tenant Mongoose data models, business onboarding and procurement workflows, and React workspace views.',
     brandAsset: {
       src: axiomerpLogo,
-      alt: 'AxiomERP project logo',
-      note: 'Actual UI screenshots pending — project is in active development.',
+      alt: 'AxiomERP official brand mark',
+      note: 'Official AxiomERP project brand identity (from Uzair-11/AxiomERP) — procurement and multi-tenant workspace in active development.',
     },
     mediaGallery: [],
     githubUrl: 'https://github.com/Uzair-11/AxiomERP',
@@ -140,11 +140,11 @@ export const PROJECTS = [
     category: 'Vehicle Rental & Fleet Management',
     status: 'Independent Project · Full-Stack System',
     summary:
-      'Centralized self-drive vehicle rental and expedition booking platform managing fleet availability, multi-role operations, payments, and roadside assistance.',
+      'Centralized self-drive vehicle rental and expedition booking platform unifying fleet discovery, multi-role operations, online payments, and highway assistance.',
     highlights: [
-      'Daily vehicle rentals and curated multi-day expeditions with booking overlap prevention and 10-minute checkout holds.',
-      'Role-based workflows across customer, field staff, admin, and executive owner portals.',
-      'Booking cancellation/refund workflows, simulated DigiLocker KYC verification, and roadside assistance dispatches.',
+      'Daily self-drive rentals and multi-day road expeditions with booking overlap prevention and 10-minute checkout holds.',
+      'Role-based workflows across customer booking, field staff dispatches, admin moderation, and executive owner controls.',
+      'Booking cancellation and refund workflows, simulated DigiLocker KYC verification, Razorpay payments, and roadside SOS.',
     ],
     tech: ['Angular', 'Node.js', 'Express.js', 'MongoDB'],
     implementation:
@@ -236,7 +236,7 @@ export const SKILL_CATEGORIES = [
     title: 'Currently Learning',
     iconName: 'BookOpen',
     isLearning: true,
-    items: ['Odoo Development', 'Python Development'],
+    items: ['Python Development'],
   },
 ];
 
